@@ -19,6 +19,12 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
+  const handleDemo = () => {
+    login('demo@kanflow.io', 'demo');
+    initializeData();
+    navigate('/dashboard');
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -127,7 +133,23 @@ export default function LoginPage() {
         </Button>
       </form>
 
-      <div className="mt-6 text-center">
+      <div className="mt-4">
+        <div className="relative flex items-center gap-3 mb-4">
+          <div className="flex-1 border-t border-gray-200" />
+          <span className="text-xs text-gray-400">또는</span>
+          <div className="flex-1 border-t border-gray-200" />
+        </div>
+        <Button
+          type="button"
+          variant="outline"
+          className="w-full border-[#7c3aed] text-[#7c3aed] hover:bg-[#7c3aed]/5"
+          onClick={handleDemo}
+        >
+          🎮 데모로 체험하기
+        </Button>
+      </div>
+
+      <div className="mt-4 text-center">
         <a
           href="/"
           className="text-sm text-gray-500 hover:text-[#7c3aed] transition-colors"
