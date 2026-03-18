@@ -59,17 +59,18 @@ export function KanbanCard({ card, isOverlay, onClick }: KanbanCardProps) {
       )}
       onClick={onClick}
     >
-      {/* Drag handle */}
+      {/* Drag handle - always visible */}
       <button
         {...attributes}
         {...listeners}
-        className="absolute left-1 top-1/2 -translate-y-1/2 rounded p-0.5 text-muted-foreground opacity-0 transition-opacity hover:text-foreground group-hover:opacity-100 cursor-grab active:cursor-grabbing"
+        className="absolute left-1 top-1/2 -translate-y-1/2 rounded p-0.5 text-gray-300 hover:text-gray-500 hover:bg-gray-100 cursor-grab active:cursor-grabbing transition-colors"
         onClick={(e) => e.stopPropagation()}
+        title="드래그하여 이동"
       >
-        <GripVertical className="h-3.5 w-3.5" />
+        <GripVertical className="h-4 w-4" />
       </button>
 
-      <div className="pl-3">
+      <div className="pl-5">
         {/* Labels */}
         {card.labels.length > 0 && (
           <div className="flex flex-wrap gap-1 mb-2">
