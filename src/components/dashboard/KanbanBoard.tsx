@@ -10,7 +10,6 @@ import {
   type DragEndEvent,
   type DragOverEvent,
 } from '@dnd-kit/core';
-import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import type { Board, Card } from '@/types/kanban';
 import { useKanbanStore } from '@/store/kanbanStore';
 import { KanbanColumn } from './KanbanColumn';
@@ -110,17 +109,12 @@ export function KanbanBoard({ board }: KanbanBoardProps) {
             .map((column) => {
               const columnCards = getColumnCards(column.id);
               return (
-                <SortableContext
+                <KanbanColumn
                   key={column.id}
-                  items={columnCards.map((c) => c.id)}
-                  strategy={verticalListSortingStrategy}
-                >
-                  <KanbanColumn
-                    column={column}
-                    cards={columnCards}
-                    onCardClick={setSelectedCard}
-                  />
-                </SortableContext>
+                  column={column}
+                  cards={columnCards}
+                  onCardClick={setSelectedCard}
+                />
               );
             })}
 
